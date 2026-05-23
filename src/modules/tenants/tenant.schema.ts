@@ -1,23 +1,21 @@
 import { Schema, model} from "mongoose";
 import { v7 as uuidv7 } from "uuid";
 
-export interface ITenant  {
+export interface Institution  {
   _id: Schema.Types.UUID;
-  companyName: string;
-  plan: "free" | "premium";
-  currency: string;
-  createdAt: Date;
+  institutionName: string;
+  institutionType: "college" | "university" | "polytechnic";
+  location: string;
 }
 
-const TenantSchema = new Schema<ITenant>({
+const InstitutionSchema = new Schema<Institution>({
   _id: {
     type: Schema.Types.UUID,
     default: () => uuidv7(),
   },
-  companyName: { type: String, required: true },
-  plan: { type: String, enum: ["free", "premium"], default: "free" },
-  currency: { type: String, required: true },
-  createdAt: { type: Date, default: Date.now },
-});
+  institutionName: { type: String, required: true },
+  institutionType: { type: String, enum: ["college", "university", "polytechnic"], required: true },
+  location: { type: String, required: true },
+}, { timestamps: true });
 
-export default model<ITenant>("Tenant", TenantSchema);
+export default model<Institution>("Institution", InstitutionSchema);

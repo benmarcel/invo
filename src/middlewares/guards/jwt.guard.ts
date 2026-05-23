@@ -15,11 +15,11 @@ export const jwtGuard = (req: Request, res: Response, next: NextFunction) => {
 
     const decoded = jwt.verify(token, secret) as {
       userId: string;
-      tenantId: string;
-      userRole: "owner" | "admin" | "viewer";
+      institutionId: string;
+      userRole: "student" | "admin" | "lecturer";
     };
     req.userId = decoded.userId;
-    req.tenantId = decoded.tenantId;
+    req.institutionId = decoded.institutionId;
     req.userRole = decoded.userRole;
     next();
   } catch (error) {

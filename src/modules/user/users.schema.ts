@@ -1,53 +1,61 @@
-import { Schema, model } from "mongoose";
+import { Schema, model} from "mongoose";
 import { v7 as uuidv7 } from "uuid";
-export interface IAuthProvider {
-  provider: "local" | "google" | "apple";
-  providerId?: string;
-  passwordHash?: string;
-}
 
-export interface ITenantMembership {
-  tenantId: Schema.Types.UUID;
-  role: "owner" | "admin" | "viewer";
-}
-
-export interface IUser  {
+export interface User {
   _id: Schema.Types.UUID;
-  name: string;
+  institutionId: Schema.Types.UUID; // The Tenant wall
+  identificationNumber: string; // Can be Matric No, Staff ID, or Admin ID
+  fullName: string;
   email: string;
-  authProviders: IAuthProvider[];
-  memberships?: ITenantMembership[];
-  activeTenantId: Schema.Types.UUID;
+  gender: "male" | "female" | "other";
+  passwordHash: string;
+  role: "student" | "lecturer" | "admin";
   createdAt: Date;
+  updatedAt: Date;
+
+  // Student-specific data (Only exists if role === 'student')
+  studentProfile?: {
+    faculty: string;
+    department: string;
+    currentLevel: number; // e.g., 300
+    admissionYear: string; // e.g., "2023/2024"
+  };
+
+  // Lecturer-specific data (Only exists if role === 'lecturer')
+  lecturerProfile?: {
+    faculty: string;
+    department: string;
+    title: string; // e.g., "Dr.", "Prof."
+  };
 }
 
-const UserSchema = new Schema<IUser>({
+const UserSchema = new Schema<User>({
   _id: { type: Schema.Types.UUID, default: () => uuidv7() },
-  name: { type: String, required: true },
+  fullName: { type: String, required: true },
   email: { type: String, required: true, unique: true },
-  authProviders: [
-    {
-      provider: {
-        type: String,
-        enum: ["local", "google", "apple"],
-        required: true,
-      },
-      providerId: { type: String },
-      passwordHash: { type: String },
-    },
-  ],
-    memberships: [
-    {
-      tenantId: { type: Schema.Types.UUID, ref: "Tenant", required: true },
-      role: {
-        type: String,
-        enum: ["owner", "admin", "viewer"],
-        required: true,
-      },
-    }, 
-  ],
-  activeTenantId: { type: Schema.Types.UUID, ref: "Tenant", index: true },
+  identificationNumber: { type: String, required: true, unique: true },
+  gender: { type: String, enum: ["male", "female", "other"], required: true },
+  institutionId: { type: Schema.Types.UUID, required: true, ref: "Institution", index: true },
+  role: {
+    type: String,
+    enum: ["student", "admin", "lecturer"],
+    required: true,
+  },
+  passwordHash: { type: String, required: false },
+  studentProfile: {
+    faculty: { type: String },
+    department: { type: String },
+    currentLevel: { type: Number },
+    admissionYear: { type: String },
+  },
+  lecturerProfile: {
+    faculty: { type: String },
+    department: { type: String },
+    title: { type: String },
+  },
   createdAt: { type: Date, default: Date.now },
-});
+  updatedAt: { type: Date, default: Date.now },
+}, { timestamps: true });
 
-export default model<IUser>("User", UserSchema);
+
+export default model<User>("User", UserSchema);
