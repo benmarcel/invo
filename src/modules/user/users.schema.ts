@@ -1,7 +1,7 @@
 import { Schema, model} from "mongoose";
 import { v7 as uuidv7 } from "uuid";
 
-export interface User {
+export interface IUser {
   _id: Schema.Types.UUID;
   institutionId: Schema.Types.UUID; // The Tenant wall
   identificationNumber: string; // Can be Matric No, Staff ID, or Admin ID
@@ -29,7 +29,7 @@ export interface User {
   };
 }
 
-const UserSchema = new Schema<User>({
+const UserSchema = new Schema<IUser>({
   _id: { type: Schema.Types.UUID, default: () => uuidv7() },
   fullName: { type: String, required: true },
   email: { type: String, required: true, unique: true },
@@ -58,4 +58,4 @@ const UserSchema = new Schema<User>({
 }, { timestamps: true });
 
 
-export default model<User>("User", UserSchema);
+export default model<IUser>("User", UserSchema);
