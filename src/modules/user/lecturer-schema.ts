@@ -1,9 +1,10 @@
 import { Schema, model } from "mongoose";
 import { v7 as uuidv7 } from "uuid";
 
+
 export interface ILecturer {
     _id: Schema.Types.UUID;
-    institutionId: Schema.Types.UUID;
+    institutionId: string;
     staffId: string;
     firstName: string;
     lastName: string;
@@ -15,8 +16,8 @@ export interface ILecturer {
 
 const lecturerSchema = new Schema<ILecturer>({
     _id: { type: Schema.Types.UUID, default: () => uuidv7() },
-    institutionId: { type: Schema.Types.UUID, required: true },
-    staffId: { type: String, required: true, unique: true },
+    institutionId: { type: String, required: true, index: true },
+    staffId: { type: String, required: true, unique: true, index: true },
     firstName: { type: String, required: true },
     lastName: { type: String, required: true },
     email: { type: String, required: true, unique: true },

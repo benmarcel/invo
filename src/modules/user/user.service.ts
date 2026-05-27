@@ -2,9 +2,12 @@ import Auth from "./auth-schema";
 import type { IAuth } from "./auth-schema";
 import { AppError } from "../../middlewares/error/app.error";
 import Student from "./student-schema";
+import type { IStudent } from "./student-schema";
 import Lecturer from "./lecturer-schema";
 import bcrypt from "bcrypt";
-export class UserService {
+import { parse } from "fast-csv";
+import fs from "fs";
+export class UserService {  
   static async signUp(userData: IAuth) {
     try {
 
@@ -109,5 +112,31 @@ export class UserService {
     }
   }
 
+  static async uploadStudentsData(filePath: string, institutionId: string) {
+    const BACH_SIZE = 1000;
+    return new Promise((resolve, reject) =>{
+      const studentsData: object[] = [];
+      const isWriting = false;
+      const stream = fs.createReadStream(filePath,{highWaterMark:1024 * 64});
+      // reject promise if an error occured while parsing the file
+      const csvStream = parse({headers: true, trim: true}).on("error", reject);
+
+      csvStream.on("data", (row: IStudent) => {
+        studentsData.push({
+          institutionId,
+          schoolId: row.schoolId,
+          firstName: row.firstName,
+          lastName: row.lastName,
+          email: row.email,
+          gender: row.gender,
+          faculty: row.faculty,
+          department: row.department,
+          currentLevel: row.currentLevel,
+          admissionYear: row.admissionYear,
+        })
+      })
+    })
+
+  }
   // Additional methods for updating, deleting, etc. can be added here
 }

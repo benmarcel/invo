@@ -3,7 +3,7 @@ import { v7 as uuidv7 } from "uuid";
 
 export interface IAuth {
   _id: Schema.Types.UUID;
-  institutionId: Schema.Types.UUID;
+  institutionId: string;
   authId: string;
   passwordHash: string;
   role: "student" | "lecturer" | "admin";
@@ -12,7 +12,7 @@ export interface IAuth {
 const authSchema = new Schema<IAuth>({
   _id: { type: Schema.Types.UUID, default: () => uuidv7() },
   institutionId: {
-    type: Schema.Types.UUID,
+    type: String,
     required: true,
     ref: "Institution",
   },
