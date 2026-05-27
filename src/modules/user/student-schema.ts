@@ -12,7 +12,7 @@ export interface IStudent {
   faculty: string;
   department: string;
   currentLevel: number; 
-  admissionYear: string;
+  admissionYear: number;
 }
 
 const studentSchema = new Schema<IStudent>({
@@ -26,7 +26,7 @@ const studentSchema = new Schema<IStudent>({
   faculty: { type: String, required: true },
   department: { type: String, required: true },
   currentLevel: { type: Number, required: true },
-  admissionYear: { type: String, required: true },
+  admissionYear: { type: Number, required: true },
 });
 
 export default model<IStudent>("Student", studentSchema);
