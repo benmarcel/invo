@@ -12,7 +12,13 @@
     "@types/uuid": "^11.0.0",
     "jest": "^30.4.2",
     "mongodb-memory-server": "^11.1.0",
-    "ts-jest": "^29.4.11"
+    "ts-jest": "^29.4.11",
+    "tsx": "^4.22.3"
+  },
+  "scripts": {
+    "start": "nodemon index.ts",
+    "dev": "tsx watch index.ts",
+    "test": "jest --runInBand"
   },
   "peerDependencies": {
     "typescript": "^6.0.3"
